@@ -15,7 +15,7 @@ class ConversionError(Exception):
 
 def to_rdkix(mol: Chem.Mol):
     try:
-        bx = pickle.dumps(self)
+        bx = pickle.dumps(mol)
         b = bx.replace(b'rdkit.Chem.rdchem', b'rdkix.Chem.rdchem')
         return pickle.loads(b)
     except (pickle.UnpicklingError, ModuleNotFoundError):
@@ -23,7 +23,7 @@ def to_rdkix(mol: Chem.Mol):
 
 def to_rdkit(mol: Chemx.Mol):
     try:
-        bx = pickle.dumps(self)
+        bx = pickle.dumps(mol)
         b = bx.replace(b'rdkix.Chem.rdchem', b'rdkit.Chem.rdchem')
         return pickle.loads(b)
     except (pickle.UnpicklingError, ModuleNotFoundError):
