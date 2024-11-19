@@ -19,7 +19,7 @@ def to_rdkix(mol: Chem.Mol):
         b = bx.replace(b'rdkit.Chem.rdchem', b'rdkix.Chem.rdchem')
         return pickle.loads(b)
     except (pickle.UnpicklingError, ModuleNotFoundError):
-        raise ConversionError('Fail to convert rdkix molecule to rdkit (either rdkit is not installed or version difference is not tolerated), please use smiles/smarts instead.')
+        raise ConversionError('Fail to convert rdkit molecule to rdkix (either rdkix is not installed or version difference is not tolerated), please use smiles/smarts instead.')
 
 def to_rdkit(mol: Chemx.Mol):
     try:
